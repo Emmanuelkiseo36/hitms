@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: hitms
+    plan: free
+    runtime: docker
+    dockerfilePath: ./Dockerfile.render
+    dockerContext: .
+    healthCheckPath: /api/v1/health/
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: hitms.settings.render
+      - key: USE_SQLITE
+        value: "true"
+      - key: USE_INMEMORY_CHANNELS
+        value: "true"
+      - key: DEMO_MODE_ENABLED
+        value: "false"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: SNMP_ENCRYPTION_KEY
+        generateValue: true
